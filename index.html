@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevMaster | Centrum nauki</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="logo">DEV<span>MASTER</span></div>
+        <p class="side-label">MENU GŁÓWNE</p>
+
+        <button class="nav-btn active" data-page="dashboard">▦ Dashboard</button>
+        <button class="nav-btn" data-page="php">◈ PHP</button>
+        <button class="nav-btn" data-page="javascript">⌘ JavaScript</button>
+        <button class="nav-btn" data-page="html">◇ HTML</button>
+        <button class="nav-btn" data-page="css">▧ CSS</button>
+        <button class="nav-btn" data-page="practice">⚡ Praktyka</button>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">D</div>
+                <div>
+                    <strong>Developer</strong>
+                    <small>Tryb nauki</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <span class="eyebrow">TWOJE CENTRUM PROGRAMOWANIA</span>
+                <h1 id="page-title">Dashboard</h1>
+            </div>
+
+            <div class="top-actions">
+                <input type="search" id="search" placeholder="Szukaj komendy...">
+                <button id="theme-toggle" class="theme-btn">☾</button>
+            </div>
+        </header>
+
+        <section id="dashboard" class="page active-page">
+
+            <div class="hero">
+                <div>
+                    <span class="hero-tag">SYSTEM EDUKACYJNY / 01</span>
+                    <h2>Witaj w DevMaster.</h2>
+                    <p>Opanuj podstawy i zaawansowane elementy programowania.<br>
+                    Ucz się, testuj i zapisuj swoje postępy.</p>
+                    <button class="primary-btn" data-go="php">Rozpocznij naukę →</button>
+                </div>
+                <div class="hero-icon">⌘</div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">STATYSTYKI</span>
+                    <h2>Twój postęp</h2>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span>Opanowane lekcje</span>
+                    <strong id="completed-count">0</strong>
+                    <small>Ukończone tematy</small>
+                </div>
+                <div class="stat-card">
+                    <span>Wszystkie lekcje</span>
+                    <strong id="total-count">0</strong>
+                    <small>Dostępne materiały</small>
+                </div>
+                <div class="stat-card">
+                    <span>Postęp nauki</span>
+                    <strong id="progress-percent">0%</strong>
+                    <small>Twój wynik</small>
+                </div>
+            </div>
+
+            <div class="progress-card">
+                <div class="progress-top">
+                    <strong>Całkowity postęp</strong>
+                    <span id="progress-label">0 / 0</span>
+                </div>
+                <div class="progress-track">
+                    <div id="progress-bar"></div>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">BAZA WIEDZY</span>
+                    <h2>Wybierz technologię</h2>
+                </div>
+            </div>
+
+            <div class="tech-grid">
+                <button class="tech-card" data-go="php">
+                    <span class="tech-icon php">PHP</span>
+                    <strong>PHP</strong>
+                    <small>Backend i bazy danych</small>
+                </button>
+                <button class="tech-card" data-go="javascript">
+                    <span class="tech-icon js">JS</span>
+                    <strong>JavaScript</strong>
+                    <small>Logika i interakcje</small>
+                </button>
+                <button class="tech-card" data-go="html">
+                    <span class="tech-icon html">5</span>
+                    <strong>HTML</strong>
+                    <small>Struktura strony</small>
+                </button>
+                <button class="tech-card" data-go="css">
+                    <span class="tech-icon css">3</span>
+                    <strong>CSS</strong>
+                    <small>Wygląd i układ</small>
+                </button>
+            </div>
+
+        </section>
+
+        <section id="php" class="page">
+            <div class="intro-card">
+                <span class="eyebrow">BACKEND / MYSQL</span>
+                <h2>PHP</h2>
+                <p>PHP to język wykonywany po stronie serwera. Pozwala obsługiwać formularze, komunikować się z bazą danych i generować dynamiczne strony.</p>
+            </div>
+            <div id="php-lessons" class="lesson-list"></div>
+        </section>
+
+        <section id="javascript" class="page">
+            <div class="intro-card">
+                <span class="eyebrow">FRONTEND / LOGIC</span>
+                <h2>JavaScript</h2>
+                <p>JavaScript odpowiada za interaktywność strony. Dzięki niemu możesz reagować na kliknięcia, zmieniać treść i obsługiwać formularze.</p>
+            </div>
+            <div id="javascript-lessons" class="lesson-list"></div>
+        </section>
+
+        <section id="html" class="page">
+            <div class="intro-card">
+                <span class="eyebrow">FRONTEND / STRUCTURE</span>
+                <h2>HTML</h2>
+                <p>HTML tworzy strukturę strony. Definiuje nagłówki, formularze, przyciski, tabele, obrazy i inne elementy.</p>
+            </div>
+            <div id="html-lessons" class="lesson-list"></div>
+        </section>
+
+        <section id="css" class="page">
+            <div class="intro-card">
+                <span class="eyebrow">FRONTEND / DESIGN</span>
+                <h2>CSS</h2>
+                <p>CSS odpowiada za wygląd strony: kolory, odstępy, układ elementów, animacje i dostosowanie do różnych ekranów.</p>
+            </div>
+            <div id="css-lessons" class="lesson-list"></div>
+        </section>
+
+        <section id="practice" class="page">
+            <div class="intro-card">
+                <span class="eyebrow">INTERACTIVE LAB</span>
+                <h2>Laboratorium JavaScript</h2>
+                <p>Sprawdź, jak działają zmienne, zdarzenia i manipulowanie elementami HTML.</p>
+            </div>
+
+            <div class="practice-card">
+                <h3>01 / Licznik kliknięć</h3>
+                <p>Używamy zmiennej let, która może zmieniać swoją wartość.</p>
+                <div class="counter-display" id="counter">0</div>
+                <div class="button-row">
+                    <button class="primary-btn" id="add-counter">Dodaj +1</button>
+                    <button class="secondary-btn" id="reset-counter">Reset</button>
+                </div>
+                <pre><code>let licznik = 0;
+
+przycisk.addEventListener("click", () => {
+    licznik++;
+    wynik.textContent = licznik;
+});</code></pre>
+            </div>
+
+            <div class="practice-card">
+                <h3>02 / Podgląd tekstu</h3>
+                <p>Używamy input, value oraz textContent.</p>
+                <input id="live-input" class="demo-input" placeholder="Wpisz coś...">
+                <div class="live-result" id="live-result">Tutaj pojawi się tekst.</div>
+            </div>
+
+            <div class="practice-card">
+                <h3>03 / Sprawdzanie warunku</h3>
+                <p>Wpisz liczbę, a program sprawdzi, czy jest większa lub równa 18.</p>
+                <input type="number" id="age-input" class="demo-input" placeholder="Wpisz liczbę">
+                <button class="primary-btn" id="check-age">Sprawdź</button>
+                <div class="live-result" id="age-result">Oczekiwanie na dane...</div>
+            </div>
+        </section>
+
+        <section id="search-results" class="page">
+            <div class="intro-card">
+                <span class="eyebrow">WYNIKI WYSZUKIWANIA</span>
+                <h2>Wyniki</h2>
+                <p id="search-description"></p>
+            </div>
+            <div id="search-list" class="lesson-list"></div>
+        </section>
+
+        <footer>
+            DEVMASTER <span>·</span> OFFLINE LEARNING ENVIRONMENT
+        </footer>
+
+    </main>
+</div>
+
+</body>
+</html>
